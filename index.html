@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brochure — Formation Management · Ivory Consulting 2026</title>
+<style>
+/* ============================================================
+   BROCHURE A4 — Ivory Consulting 2026
+   Usage : ouvrir dans Chrome → Imprimer → Enregistrer en PDF
+   Format A4, 3 pages : couverture · Programme A · Programme B
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+
+:root {
+  --navy:     #1B3A5C;
+  --navy-dk:  #0D2137;
+  --gold:     #C4973F;
+  --gold-lt:  #E8C96E;
+  --ivory:    #F7F2E8;
+  --ivory-dk: #EDE8DE;
+  --white:    #FFFFFF;
+  --gray:     #6B7280;
+  --gray-lt:  #E5E7EB;
+  --text:     #1A1A2E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #CECECE;
+  color: var(--text);
+}
+
+/* ============================================================
+   PAGE A4
+============================================================ */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--white);
+  margin: 12mm auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,0,0,.22);
+}
+
+/* ============================================================
+   PAGE 1 — COUVERTURE
+============================================================ */
+.cover {
+  display: flex;
+  flex-direction: column;
+  min-height: 297mm;
+  background: var(--navy-dk);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fond décoratif */
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -60mm; right: -40mm;
+  width: 220mm; height: 220mm;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,151,63,.20) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -40mm; left: -50mm;
+  width: 180mm; height: 180mm;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,95,168,.25) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Bande dorée en haut */
+.cover-top-bar {
+  height: 4mm;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+  flex-shrink: 0;
+}
+
+/* En-tête couverture */
+.cover-header {
+  padding: 10mm 14mm 8mm;
+  display: flex;
+  align-items: center;
+  gap: 8mm;
+  flex-shrink: 0;
+  z-index: 2;
+}
+.cover-logo {
+  height: 26mm;
+  width: auto;
+  object-fit: contain;
+}
+.cover-logo-fallback {
+  width: 26mm; height: 26mm;
+  background: var(--gold); border-radius: 3mm;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9mm; font-weight: 900; color: #fff;
+}
+.cover-brand h2 {
+  font-size: 5mm; font-weight: 800;
+  color: var(--white); line-height: 1.1;
+}
+.cover-brand p {
+  font-size: 2.8mm; color: var(--gold-lt);
+  text-transform: uppercase; letter-spacing: .6mm;
+  margin-top: .7mm;
+}
+
+/* Héro couverture */
+.cover-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10mm 14mm;
+  text-align: center;
+  z-index: 2;
+}
+.cover-badge {
+  display: inline-block;
+  background: rgba(196,151,63,.20);
+  border: .4mm solid rgba(196,151,63,.60);
+  color: var(--gold-lt);
+  font-size: 2.4mm; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .8mm;
+  padding: 1.2mm 4mm; border-radius: 5mm;
+  margin-bottom: 6mm;
+}
+.cover-title {
+  font-size: 14mm; font-weight: 900;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 3mm;
+}
+.cover-title span { color: var(--gold-lt); }
+.cover-subtitle {
+  font-size: 4.5mm; font-weight: 300;
+  color: rgba(255,255,255,.75);
+  line-height: 1.4; max-width: 150mm;
+  margin-bottom: 10mm;
+}
+.cover-pills {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 3mm;
+  margin-bottom: 10mm;
+}
+.cover-pill {
+  background: rgba(255,255,255,.10);
+  border: .3mm solid rgba(255,255,255,.22);
+  border-radius: 8mm; padding: 2mm 5mm;
+  font-size: 2.8mm; font-weight: 600;
+  color: rgba(255,255,255,.90);
+  display: flex; align-items: center; gap: 1.5mm;
+}
+.cover-pill strong { color: var(--gold-lt); font-size: 3.5mm; }
+
+/* 2 cartes programme en couverture */
+.cover-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  width: 100%;
+  padding: 0 0 6mm;
+}
+.cover-card {
+  background: rgba(255,255,255,.06);
+  border: .3mm solid rgba(255,255,255,.15);
+  border-radius: 3mm; padding: 5mm;
+  text-align: left;
+}
+.cover-card .cc-label {
+  font-size: 2.2mm; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5mm;
+  color: var(--gold-lt); margin-bottom: 1.5mm;
+}
+.cover-card h3 {
+  font-size: 3.5mm; font-weight: 800;
+  color: var(--white); margin-bottom: 2mm; line-height: 1.2;
+}
+.cover-card p  {
+  font-size: 2.5mm; color: rgba(255,255,255,.70);
+  line-height: 1.5;
+}
+.cover-card .cc-stats {
+  display: flex; gap: 3mm; margin-top: 3mm; flex-wrap: wrap;
+}
+.cover-card .cc-stat {
+  text-align: center;
+}
+.cover-card .cc-stat .val { font-size: 4mm; font-weight: 800; color: var(--gold-lt); }
+.cover-card .cc-stat .lbl { font-size: 1.9mm; color: rgba(255,255,255,.60); }
+
+/* Pied de couverture */
+.cover-footer {
+  background: rgba(255,255,255,.04);
+  border-top: .3mm solid rgba(255,255,255,.12);
+  padding: 4mm 14mm;
+  flex-shrink: 0;
+  z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cover-footer .cf-contact {
+  font-size: 2.3mm; color: rgba(255,255,255,.65); line-height: 1.8;
+}
+.cover-footer .cf-contact a { color: var(--gold-lt); text-decoration: none; }
+.cover-footer .cf-neuro {
+  text-align: right; font-size: 2mm; color: rgba(255,255,255,.50);
+  line-height: 1.7;
+}
+.cover-foot-bar {
+  height: 2mm;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   PAGES PROGRAMME (2 & 3)
+============================================================ */
+.prog-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 297mm;
+}
+
+/* Bande d'en-tête colorée */
+.prog-header {
+  padding: 6mm 14mm 5mm;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.prog-header::after {
+  content: attr(data-emoji);
+  position: absolute; right: 8mm; top: 50%; transform: translateY(-50%);
+  font-size: 22mm; opacity: .08; line-height: 1;
+}
+.prog-header .ph-tag {
+  font-size: 2mm; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .8mm; color: rgba(255,255,255,.70); margin-bottom: 1.5mm;
+  display: flex; align-items: center; gap: 2mm;
+}
+.prog-header h1 { font-size: 7mm; font-weight: 900; line-height: 1.1; }
+.prog-header .ph-sub { font-size: 3mm; opacity: .80; margin-top: 1.5mm; font-weight: 300; }
+.prog-header .ph-logo {
+  position: absolute; top: 4mm; right: 14mm;
+  height: 9mm; width: auto; object-fit: contain; opacity: .85;
+}
+.prog-header .ph-pills {
+  display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 3mm;
+}
+.prog-header .ph-pill {
+  background: rgba(255,255,255,.15); border-radius: 5mm;
+  padding: 1mm 3mm; font-size: 2mm; font-weight: 600;
+  color: rgba(255,255,255,.90);
+}
+
+/* Corps des pages programme */
+.prog-body {
+  flex: 1;
+  padding: 6mm 14mm;
+  background: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  gap: 5mm;
+}
+
+/* KPIs */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3mm;
+}
+.kpi-card {
+  background: var(--white);
+  border: .3mm solid var(--ivory-dk);
+  border-radius: 2mm; padding: 3mm;
+  text-align: center;
+}
+.kpi-card .kv { font-size: 4.5mm; font-weight: 900; color: var(--gold); line-height: 1; }
+.kpi-card .kl { font-size: 1.9mm; color: var(--gray); margin-top: .8mm; line-height: 1.3; }
+
+/* Section titre */
+.sec-hd {
+  display: flex; align-items: center; gap: 2mm;
+  font-size: 3.2mm; font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase; letter-spacing: .4mm;
+  border-bottom: .5mm solid var(--gold); padding-bottom: 1.5mm;
+}
+
+/* Grille de modules */
+.mods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+}
+.mod-card {
+  background: var(--white);
+  border: .3mm solid #D6CAAF;
+  border-left: 1.5mm solid;
+  border-radius: 2mm; padding: 4mm;
+}
+.mod-card .mc-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 2mm; margin-bottom: 2.5mm;
+}
+.mod-card .mc-num {
+  width: 7mm; height: 7mm; flex-shrink: 0;
+  border-radius: 1.5mm; display: flex; align-items: center; justify-content: center;
+  font-size: 3mm; font-weight: 900; color: var(--white);
+}
+.mod-card .mc-hrs {
+  font-size: 2.2mm; font-weight: 700; color: var(--gold); white-space: nowrap; margin-top: .5mm;
+}
+.mod-card .mc-title {
+  font-size: 3mm; font-weight: 800; color: var(--navy); flex: 1; line-height: 1.2;
+}
+.mod-card .mc-badge {
+  font-size: 1.8mm; font-weight: 700; color: var(--gray);
+  background: var(--ivory-dk); border-radius: 3mm; padding: .8mm 2mm;
+  white-space: nowrap;
+}
+.mod-card ul {
+  list-style: none;
+}
+.mod-card ul li {
+  font-size: 2.3mm; color: #3A4A5C; padding: .7mm 0;
+  display: flex; align-items: flex-start; gap: 1.5mm; line-height: 1.4;
+}
+.mod-card ul li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: .1mm; }
+.mod-card .mc-fmts {
+  display: flex; flex-wrap: wrap; gap: 1.5mm; margin-top: 2.5mm;
+}
+.mod-card .mc-fmt {
+  font-size: 1.7mm; font-weight: 700; padding: .5mm 2mm;
+  border-radius: 1.5mm;
+}
+
+/* Encadré neuro */
+.neuro-box {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 2mm; padding: 5mm;
+}
+.neuro-box .nb-tag {
+  font-size: 2mm; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5mm; color: var(--gold-lt); margin-bottom: 2.5mm;
+}
+.neuro-box h3 { font-size: 4mm; font-weight: 800; margin-bottom: 1.5mm; }
+.neuro-box p  { font-size: 2.3mm; opacity: .80; line-height: 1.5; margin-bottom: 3mm; }
+.neuro-grid-b {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2mm;
+}
+.neuro-item {
+  background: rgba(255,255,255,.07); border: .3mm solid rgba(255,255,255,.12);
+  border-radius: 1.5mm; padding: 2.5mm;
+}
+.neuro-item .ni-ico { font-size: 4mm; margin-bottom: 1mm; }
+.neuro-item h5 { font-size: 2.2mm; font-weight: 700; margin-bottom: 1mm; line-height: 1.2; }
+.neuro-item p  { font-size: 1.9mm; opacity: .75; line-height: 1.4; }
+
+/* Bloc comparatif compact */
+.compare-box {
+  background: var(--white);
+  border: .3mm solid #D6CAAF; border-radius: 2mm;
+  overflow: hidden;
+}
+.compare-box table { width: 100%; border-collapse: collapse; font-size: 2.2mm; }
+.compare-box th {
+  background: var(--navy); color: var(--white);
+  padding: 2.5mm 3mm; text-align: left; font-size: 2.3mm; font-weight: 700;
+}
+.compare-box th:first-child { width: 35%; }
+.compare-box td {
+  padding: 2mm 3mm; border-bottom: .3mm solid var(--ivory-dk);
+  color: #3A4A5C; vertical-align: middle;
+}
+.compare-box tr:last-child td { border-bottom: none; }
+.compare-box tr:nth-child(even) td { background: var(--ivory); }
+.compare-box .lbl { font-weight: 600; color: var(--navy); }
+.compare-box .yes { color: #16A34A; font-weight: 700; }
+.compare-box .no  { color: #9CA3AF; }
+
+/* Bloc contact en bas */
+.contact-box {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 2mm; padding: 4mm 5mm;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 5mm; flex-shrink: 0;
+}
+.contact-box .cb-logo { height: 10mm; width: auto; object-fit: contain; }
+.contact-box .cb-logo-fb {
+  width: 10mm; height: 10mm; background: var(--gold); border-radius: 2mm;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4mm; font-weight: 900; color: #fff;
+}
+.contact-box .cb-info { flex: 1; }
+.contact-box .cb-info strong { font-size: 2.8mm; }
+.contact-box .cb-info p { font-size: 2.1mm; opacity: .80; margin-top: .5mm; line-height: 1.7; }
+.contact-box .cb-info a { color: var(--gold-lt); text-decoration: none; }
+.contact-box .cb-cta {
+  background: var(--gold); color: var(--white);
+  font-size: 2.3mm; font-weight: 700;
+  padding: 2.5mm 5mm; border-radius: 5mm; white-space: nowrap;
+  text-decoration: none; flex-shrink: 0;
+}
+
+/* Pied de page interne */
+.page-foot {
+  background: var(--navy-dk);
+  padding: 2mm 14mm;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.page-foot p { font-size: 1.9mm; color: rgba(255,255,255,.50); }
+.page-foot .gold { color: var(--gold-lt); font-weight: 700; }
+.page-foot-bar { height: 1.5mm; background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold)); }
+
+/* Couleurs des modules */
+.c1 { border-left-color: #2A6FA8; } .n1 { background: #2A6FA8; }
+.c2 { border-left-color: #2E8B57; } .n2 { background: #2E8B57; }
+.c3 { border-left-color: #C4973F; } .n3 { background: #C4973F; }
+.c4 { border-left-color: #8B5CF6; } .n4 { background: #8B5CF6; }
+.c5 { border-left-color: #0891B2; } .n5 { background: #0891B2; }
+.c6 { border-left-color: #E05050; } .n6 { background: #E05050; }
+
+.fa { background: #EBF4FF; color: #1D4ED8; }
+.fb { background: #F0FDF4; color: #166534; }
+.fc { background: #FFF7ED; color: #9A3412; }
+.fd { background: #FAF5FF; color: #6B21A8; }
+.fe { background: #F0F9FF; color: #0369A1; }
+.ff { background: #FFF1F2; color: #9F1239; }
+
+/* ============================================================
+   IMPRESSION
+============================================================ */
+@media print {
+  body { background: none; }
+  .page {
+    margin: 0; padding: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PAGE 1 — COUVERTURE
+============================================================ -->
+<div class="page cover">
+  <div class="cover-top-bar"></div>
+
+  <div class="cover-header">
+    <img src="https://guehinadje-ic.github.io/ivoryconsulting/logo-v2-vierge.png"
+         alt="Ivory Consulting" class="cover-logo"
+         onerror="this.style.display='none';document.querySelector('.cover-logo-fallback').style.display='flex'">
+    <div class="cover-logo-fallback" style="display:none">IC</div>
+    <div class="cover-brand">
+      <h2>Ivory Consulting</h2>
+      <p>Cabinet conseil · Guadeloupe · Caraïbes</p>
+    </div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="cover-badge">📚 Catalogue Formation 2026</div>
+    <h1 class="cover-title">Formation<br><span>Management</span></h1>
+    <p class="cover-subtitle">
+      Deux programmes complémentaires — du fondamental à l'excellence — pour former des managers capables, humains et performants, ancrés dans les neurosciences cognitives et la réalité du terrain caribéen.
+    </p>
+
+    <div class="cover-pills">
+      <div class="cover-pill"><strong>2</strong> programmes</div>
+      <div class="cover-pill"><strong>10 à 24</strong> semaines</div>
+      <div class="cover-pill"><strong>60 à 160 h</strong> de formation</div>
+      <div class="cover-pill"><strong>100 %</strong> interactif</div>
+      <div class="cover-pill"><strong>8</strong> ateliers cognitifs</div>
+    </div>
+
+    <div class="cover-cards">
+      <div class="cover-card">
+        <div class="cc-label">⚡ Programme A</div>
+        <h3>Management Fondamentaux</h3>
+        <p>Accéléré · Étudiants & jeunes actifs · Opérationnel immédiat</p>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="val">10-12</div><div class="lbl">semaines</div></div>
+          <div class="cc-stat"><div class="val">60-72 h</div><div class="lbl">volume</div></div>
+          <div class="cc-stat"><div class="val">6</div><div class="lbl">modules</div></div>
+        </div>
+      </div>
+      <div class="cover-card">
+        <div class="cc-label">🎓 Programme B</div>
+        <h3>Management Excellence</h3>
+        <p>Complet · Managers confirmés · + Neuromanagement & QVCT</p>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="val">20-24</div><div class="lbl">semaines</div></div>
+          <div class="cc-stat"><div class="val">140-160 h</div><div class="lbl">volume</div></div>
+          <div class="cc-stat"><div class="val">8</div><div class="lbl">ateliers neuro</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cf-contact">
+      <strong style="color:#fff;">Nadjé Guehi</strong> · Ivory Consulting<br>
+      📧 <a href="mailto:guehinadje@ivoryconsulting.fr">guehinadje@ivoryconsulting.fr</a>
+      · 📞 <a href="tel:0690419166">0690 41 91 66</a><br>
+      🌐 <a href="https://guehinadje-ic.github.io/ivoryconsulting/">guehinadje-ic.github.io/ivoryconsulting</a>
+    </div>
+    <div class="cf-neuro">
+      Méthode La Fabrique à Neurones<br>
+      QVCT × Neurosciences × Culture Afrocaribéenne<br>
+      Le Gosier, 97190 — Guadeloupe
+    </div>
+  </div>
+  <div class="cover-foot-bar"></div>
+</div>
+
+
+<!-- ============================================================
+     PAGE 2 — PROGRAMME A
+============================================================ -->
+<div class="page prog-page">
+  <div class="prog-header" data-emoji="⚡" style="background:linear-gradient(135deg,#1B3A5C,#2A6FA8);">
+    <img src="https://guehinadje-ic.github.io/ivoryconsulting/logo-v2-vierge.png"
+         alt="Ivory Consulting" class="ph-logo"
+         onerror="this.style.display='none'">
+    <div class="ph-tag">⚡ Programme A — Accéléré</div>
+    <h1>Management Fondamentaux</h1>
+    <div class="ph-sub">Pour étudiants, jeunes actifs & primo-managers · Espaces de coworking · Écoles de management</div>
+    <div class="ph-pills">
+      <div class="ph-pill">10-12 semaines</div>
+      <div class="ph-pill">60-72 h</div>
+      <div class="ph-pill">6 modules</div>
+      <div class="ph-pill">8-15 participants</div>
+      <div class="ph-pill">Présentiel / Hybride</div>
+      <div class="ph-pill">Projet intégratif final</div>
+    </div>
+  </div>
+
+  <div class="prog-body">
+    <!-- KPI -->
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kv">70 %</div><div class="kl">Pratique &amp; mise en situation</div></div>
+      <div class="kpi-card"><div class="kv">30 %</div><div class="kl">Théorie ancrée dans les faits</div></div>
+      <div class="kpi-card"><div class="kv">6</div><div class="kl">Études de cas réels</div></div>
+      <div class="kpi-card"><div class="kv">+12</div><div class="kl">Jeux & simulations</div></div>
+      <div class="kpi-card"><div class="kv">Certif.</div><div class="kl">Attestation de formation</div></div>
+    </div>
+
+    <!-- Modules -->
+    <div class="sec-hd">📋 Contenu du programme</div>
+    <div class="mods-grid">
+      <div class="mod-card c1">
+        <div class="mc-top">
+          <div class="mc-num n1">1</div>
+          <div class="mc-title">🏗️ Qu'est-ce que le Management ?</div>
+          <div class="mc-hrs">12 h</div>
+        </div>
+        <div class="mc-badge">Semaines 1-2</div>
+        <ul style="margin-top:2mm;">
+          <li>Définition, histoire &amp; évolution (Taylor → Agile)</li>
+          <li>Manager vs Leader : rôles &amp; postures</li>
+          <li>Les 10 rôles de Mintzberg</li>
+          <li>Auto-diagnostic managérial initial</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fa">Théorie</span>
+          <span class="mc-fmt fb">Étude de cas</span>
+          <span class="mc-fmt fd">Quiz gamifié</span>
+        </div>
+      </div>
+
+      <div class="mod-card c2">
+        <div class="mc-top">
+          <div class="mc-num n2">2</div>
+          <div class="mc-title">🏢 Gérer une Structure</div>
+          <div class="mc-hrs">12 h</div>
+        </div>
+        <div class="mc-badge">Semaines 3-4</div>
+        <ul style="margin-top:2mm;">
+          <li>Organigrammes &amp; RACI : structurer les rôles</li>
+          <li>Déléguer efficacement : 5 niveaux</li>
+          <li>Réunion efficace &amp; écoute active</li>
+          <li>Feedback structuré : méthode DESC</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fc">Jeu de rôle</span>
+          <span class="mc-fmt fb">Atelier</span>
+          <span class="mc-fmt fe">Mise en scène</span>
+        </div>
+      </div>
+
+      <div class="mod-card c3">
+        <div class="mc-top">
+          <div class="mc-num n3">3</div>
+          <div class="mc-title">🧭 Les Styles de Management</div>
+          <div class="mc-hrs">12 h</div>
+        </div>
+        <div class="mc-badge">Semaines 5-6</div>
+        <ul style="margin-top:2mm;">
+          <li>Hersey-Blanchard : 4 styles situationnels</li>
+          <li>Leadership transformationnel (Burns-Bass)</li>
+          <li>Management participatif &amp; collaboratif</li>
+          <li>Jeu de cartes : quel style pour quelle situation ?</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fa">Théorie</span>
+          <span class="mc-fmt fd">Jeu de cartes</span>
+          <span class="mc-fmt fb">Co-construction</span>
+        </div>
+      </div>
+
+      <div class="mod-card c4">
+        <div class="mc-top">
+          <div class="mc-num n4">4</div>
+          <div class="mc-title">🧩 Compétences &amp; Profils</div>
+          <div class="mc-hrs">12 h</div>
+        </div>
+        <div class="mc-badge">Semaines 7-8</div>
+        <ul style="margin-top:2mm;">
+          <li>6 compétences clés du manager</li>
+          <li>DISC : 4 profils comportementaux</li>
+          <li>MBTI simplifié &amp; Process Communication</li>
+          <li>Construire la carte de son équipe</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fa">Théorie</span>
+          <span class="mc-fmt fe">Auto-évaluation</span>
+          <span class="mc-fmt fc">Simulation</span>
+        </div>
+      </div>
+
+      <div class="mod-card c5">
+        <div class="mc-top">
+          <div class="mc-num n5">5</div>
+          <div class="mc-title">🗓️ Motivation, Performance &amp; Outils</div>
+          <div class="mc-hrs">12 h</div>
+        </div>
+        <div class="mc-badge">Semaines 9-10</div>
+        <ul style="margin-top:2mm;">
+          <li>Maslow, Herzberg, McGregor, Deci &amp; Ryan</li>
+          <li>Matrice Eisenhower &amp; Time Blocking</li>
+          <li>OKR (Doerr) &amp; Gantt</li>
+          <li>Outils digitaux : Notion, Trello, Asana</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fc">Jeu de rôle</span>
+          <span class="mc-fmt fe">Outils digitaux</span>
+          <span class="mc-fmt fb">Cas pratique</span>
+        </div>
+      </div>
+
+      <div class="mod-card c6">
+        <div class="mc-top">
+          <div class="mc-num n6">6</div>
+          <div class="mc-title">🚀 Application &amp; Projet Final</div>
+          <div class="mc-hrs">12 h</div>
+        </div>
+        <div class="mc-badge">Semaines 11-12</div>
+        <ul style="margin-top:2mm;">
+          <li>Tuckman : phases de développement d'équipe</li>
+          <li>Gérer le changement (Kotter, Kübler-Ross)</li>
+          <li>Projet intégratif : Plan Managérial</li>
+          <li>Soutenance orale + évaluation croisée</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fb">Projet</span>
+          <span class="mc-fmt ff">Soutenance</span>
+          <span class="mc-fmt fe">Portfolio</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-box">
+      <img src="https://guehinadje-ic.github.io/ivoryconsulting/logo-v2-vierge.png"
+           alt="IC" class="cb-logo" onerror="this.style.display='none'">
+      <div class="cb-info">
+        <strong>Ivory Consulting · Nadjé Guehi</strong>
+        <p>
+          📧 <a href="mailto:guehinadje@ivoryconsulting.fr">guehinadje@ivoryconsulting.fr</a>
+          &nbsp;·&nbsp; 📞 <a href="tel:0690419166">0690 41 91 66</a>
+          &nbsp;·&nbsp; 🌐 <a href="https://guehinadje-ic.github.io/ivoryconsulting/">guehinadje-ic.github.io/ivoryconsulting</a>
+        </p>
+      </div>
+      <a href="mailto:guehinadje@ivoryconsulting.fr" class="cb-cta">Nous contacter</a>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <p><span class="gold">Ivory Consulting</span> · Formation Management 2026</p>
+    <p>Méthode La Fabrique à Neurones · QVCT × Neurosciences × Culture Afrocaribéenne</p>
+    <p>Page 2 / 3</p>
+  </div>
+  <div class="page-foot-bar"></div>
+</div>
+
+
+<!-- ============================================================
+     PAGE 3 — PROGRAMME B
+============================================================ -->
+<div class="page prog-page">
+  <div class="prog-header" data-emoji="🎓" style="background:linear-gradient(135deg,#0D2137,#1B3A5C 60%,#1A5276);">
+    <img src="https://guehinadje-ic.github.io/ivoryconsulting/logo-v2-vierge.png"
+         alt="Ivory Consulting" class="ph-logo"
+         onerror="this.style.display='none'">
+    <div class="ph-tag">🎓 Programme B — Excellence</div>
+    <h1>Management Excellence</h1>
+    <div class="ph-sub">Pour managers confirmés, dirigeants TPE/PME &amp; professionnels · Inclut Neuromanagement &amp; QVCT</div>
+    <div class="ph-pills">
+      <div class="ph-pill">20-24 semaines</div>
+      <div class="ph-pill">140-160 h</div>
+      <div class="ph-pill">6 phases</div>
+      <div class="ph-pill">8 ateliers cognitifs</div>
+      <div class="ph-pill">Certifiant</div>
+      <div class="ph-pill">Hybride / Distanciel</div>
+    </div>
+  </div>
+
+  <div class="prog-body">
+    <!-- Phases résumées -->
+    <div class="sec-hd">📋 Architecture du programme — 6 phases progressives</div>
+    <div class="mods-grid">
+      <div class="mod-card c1">
+        <div class="mc-top">
+          <div class="mc-num n1">1</div>
+          <div class="mc-title">🏗️ Fondations du Management Avancé</div>
+          <div class="mc-hrs">28 h</div>
+        </div>
+        <div class="mc-badge">Semaines 1-4</div>
+        <ul style="margin-top:2mm;">
+          <li>Théories complètes : Taylor → Laloux</li>
+          <li>Identité managériale &amp; ancres de carrière (Schein)</li>
+          <li>Éthique, RSE, management interculturel (Hofstede)</li>
+          <li>Charte managériale personnelle</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fa">Approfondissement</span>
+          <span class="mc-fmt fc">Dilemmes éthiques</span>
+        </div>
+      </div>
+
+      <div class="mod-card c2">
+        <div class="mc-top">
+          <div class="mc-num n2">2</div>
+          <div class="mc-title">🏢 Gérer &amp; Structurer une Organisation</div>
+          <div class="mc-hrs">28 h</div>
+        </div>
+        <div class="mc-badge">Semaines 5-8</div>
+        <ul style="margin-top:2mm;">
+          <li>Design organisationnel : Lean &amp; VSM</li>
+          <li>KPI et tableaux de bord opérationnels</li>
+          <li>RH opérationnelle : recrutement → entretiens</li>
+          <li>Droit du travail DOM (spécificités Guadeloupe)</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fa">Lean/VSM</span>
+          <span class="mc-fmt fc">Simulation entretien</span>
+        </div>
+      </div>
+
+      <div class="mod-card c3">
+        <div class="mc-top">
+          <div class="mc-num n3">3</div>
+          <div class="mc-title">🧭 Leadership &amp; Modèles Avancés</div>
+          <div class="mc-hrs">28 h</div>
+        </div>
+        <div class="mc-badge">Semaines 9-12</div>
+        <ul style="margin-top:2mm;">
+          <li>Servant Leadership, Leadership authentique</li>
+          <li>Coaching managérial : méthode GROW</li>
+          <li>CNV (Rosenberg) &amp; Thomas-Kilmann conflits</li>
+          <li>Jeu de rôle : coaching d'un collaborateur</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fa">Panorama complet</span>
+          <span class="mc-fmt fc">Jeu de rôle</span>
+        </div>
+      </div>
+
+      <div class="mod-card c4">
+        <div class="mc-top">
+          <div class="mc-num n4">4</div>
+          <div class="mc-title">🧩 Intelligence des Personnes &amp; Culture</div>
+          <div class="mc-hrs">28 h</div>
+        </div>
+        <div class="mc-badge">Semaines 13-16</div>
+        <ul style="margin-top:2mm;">
+          <li>DISC &amp; MBTI approfondis + Ennéagramme</li>
+          <li>Autodétermination &amp; reconnaissance au travail</li>
+          <li>Management intergénérationnel (X/Y/Z)</li>
+          <li>Ancrage caribéen : Koudmen, Ubuntu antillais</li>
+        </ul>
+        <div class="mc-fmts">
+          <span class="mc-fmt fd">Approfondissement</span>
+          <span class="mc-fmt fb">Terrain local</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloc Neuromanagement -->
+    <div class="sec-hd">🧠 Phase 5 — Neuromanagement &amp; QVCT (28 h · Sem. 17-20)</div>
+    <div class="neuro-box">
+      <div class="nb-tag">🧠 Méthode La Fabrique à Neurones × Ivory Consulting — 8 ateliers cognitifs certifiants</div>
+      <h3>Comprendre le cerveau pour mieux manager</h3>
+      <p>Des managers qui comprennent leur cerveau et celui de leurs équipes performent différemment. ROI QVCT documenté : 2 à 5 € retournés par euro investi (source INRS).</p>
+      <div class="neuro-grid-b">
+        <div class="neuro-item"><div class="ni-ico">⚡</div><h5>Motivation &amp; Engagement</h5><p>Circuits dopaminergiques, sens au travail</p></div>
+        <div class="neuro-item"><div class="ni-ico">🔄</div><h5>Adaptation au Changement</h5><p>Plasticité cérébrale, incertitude</p></div>
+        <div class="neuro-item"><div class="ni-ico">💬</div><h5>Communication Cognitive</h5><p>Biais, empathie neurale</p></div>
+        <div class="neuro-item"><div class="ni-ico">❤️</div><h5>Intelligence Émotionnelle</h5><p>Amygdale, régulation, QE</p></div>
+        <div class="neuro-item"><div class="ni-ico">🎯</div><h5>Prise de Décision</h5><p>Système 1/2 — Kahneman</p></div>
+        <div class="neuro-item"><div class="ni-ico">🤝</div><h5>Dynamique d'Équipe</h5><p>Ocytocine, synchronisation</p></div>
+        <div class="neuro-item"><div class="ni-ico">🧘</div><h5>Concentration &amp; Flow</h5><p>Ondes Alpha/Bêta, deep work</p></div>
+        <div class="neuro-item"><div class="ni-ico">🌿</div><h5>QVCT &amp; Santé Cérébrale</h5><p>Burnout, cortisol, prévention</p></div>
+      </div>
+    </div>
+
+    <!-- Phase 6 + Comparatif compact -->
+    <div class="sec-hd">🚀 Phase 6 — Développement Stratégique &amp; Certification (28 h · Sem. 21-24)</div>
+    <div class="compare-box">
+      <table>
+        <thead><tr><th>Critère</th><th>⚡ Programme A</th><th>🎓 Programme B</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Durée / Volume</td><td>10-12 sem. · 60-72 h</td><td>20-24 sem. · 140-160 h</td></tr>
+          <tr><td class="lbl">Cible</td><td>Étudiants, primo-managers</td><td>Managers confirmés, dirigeants</td></tr>
+          <tr><td class="lbl">Neuromanagement</td><td class="no">—</td><td class="yes">✓ 8 ateliers cognitifs</td></tr>
+          <tr><td class="lbl">Stratégie &amp; PESTEL</td><td class="no">—</td><td class="yes">✓ OKR, Scrum, Porter</td></tr>
+          <tr><td class="lbl">Droit du travail DOM</td><td class="no">—</td><td class="yes">✓ Spécificités Guadeloupe</td></tr>
+          <tr><td class="lbl">Tarif indicatif</td><td>1 500 – 2 500 €</td><td>3 500 – 6 000 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-box">
+      <img src="https://guehinadje-ic.github.io/ivoryconsulting/logo-v2-vierge.png"
+           alt="IC" class="cb-logo" onerror="this.style.display='none'">
+      <div class="cb-info">
+        <strong>Ivory Consulting · Nadjé Guehi · Formation Management 2026</strong>
+        <p>
+          📧 <a href="mailto:guehinadje@ivoryconsulting.fr">guehinadje@ivoryconsulting.fr</a>
+          &nbsp;·&nbsp; 📞 <a href="tel:0690419166">0690 41 91 66</a>
+          &nbsp;·&nbsp; 🌐 <a href="https://guehinadje-ic.github.io/ivoryconsulting/">guehinadje-ic.github.io/ivoryconsulting</a><br>
+          Méthode La Fabrique à Neurones · QVCT × Neurosciences × Culture Afrocaribéenne · Guadeloupe
+        </p>
+      </div>
+      <a href="mailto:guehinadje@ivoryconsulting.fr" class="cb-cta">Demander un devis</a>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <p><span class="gold">Ivory Consulting</span> · Formation Management 2026</p>
+    <p>Méthode La Fabrique à Neurones · QVCT × Neurosciences × Culture Afrocaribéenne</p>
+    <p>Page 3 / 3</p>
+  </div>
+  <div class="page-foot-bar"></div>
+</div>
+
+</body>
+</html>
